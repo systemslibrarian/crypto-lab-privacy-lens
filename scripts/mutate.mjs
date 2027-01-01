@@ -104,7 +104,7 @@ export const MUTATIONS = [
     owner: CLAIM('the question: every PET re-derived on an independent curve'),
   },
   {
-    id: 'M11', what: 'the naive exhibit counts the wrong candidate set for the private test',
+    id: 'M11', what: 'the naive exhibit counts the wrong OR-only candidate set for the private test',
     file: 'src/ui/naivePanel.ts',
     anchor: '.some((k) => sameCell(t.cells[k], cellOf(k, ALICE))) === r.near);',
     replace: '.some((k) => sameCell(t.cells[k], cellOf(k, ALICE))) !== r.near);',

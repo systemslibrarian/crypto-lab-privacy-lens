@@ -85,7 +85,7 @@ test.describe('displayed claims', () => {
   test('the naive approach: the naive message pins Bob to the six triangles of his hexagon; the private test removes only Alice’s 13', async ({ page }) => {
     await boot(page, 'dark');
     await openTab(page, /The naive approach/);
-    type Data = { alice: Pt; bob: Pt; naiveCell: { q: number; r: number }; near: boolean; naiveCandidates: number[]; petCandidates: number[]; mapTriangles: number };
+    type Data = { alice: Pt; bob: Pt; naiveCell: { q: number; r: number }; near: boolean; naiveCandidates: number[]; petCandidates: number[]; orOnlyCandidates: number[]; mapTriangles: number };
     await expect(page.locator('#nv-out .verdict[data-verdict="naive-exposed"]')).toBeVisible();
     const d = await raw<Data>(page, 'nv-raw');
     expect(d.naiveCell).toEqual(nearestCell(0, d.bob));
@@ -95,9 +95,12 @@ test.describe('displayed claims', () => {
     // Bob is far: "not near" rules out exactly the triangles that share a corner with Alice's — 13 of them.
     expect(d.near).toBe(false);
     expect(d.petCandidates).toHaveLength(d.mapTriangles - 13);
+    // All three results "not equal": the full output and its OR rule out the same 13 triangles (review L1).
+    expect(d.orOnlyCandidates).toEqual(d.petCandidates);
     const area = (n: number): string => (n * Math.sqrt(3) / 4).toFixed(2);
     await expect(page.locator('[data-field="naive-alice"]')).toContainText(`6 triangles, area ${area(6)}`);
     await expect(page.locator('[data-field="pet-alice"]')).toContainText(`${d.mapTriangles - 13} triangles, area ${area(d.mapTriangles - 13)}`);
+    await expect(page.locator('[data-field="pet-alice-or"]')).toContainText(`${d.mapTriangles - 13} triangles, area ${area(d.mapTriangles - 13)}`);
     await expect(page.locator('[data-field="pet-server"]')).toContainText('no plaintext location information');
   });
 
