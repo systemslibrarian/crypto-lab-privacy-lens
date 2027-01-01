@@ -30,4 +30,4 @@ The construction in fact reveals each grid's equality result per answer; the sea
 
 ## Mutations
 
-MUTATIONS-PLACEHOLDER
+`scripts/mutate.mjs`: 17 of 17 killed (`mutations/observed.json`). `mutations/check-student-challenge.mjs`: 12 of 12 killed (`docs/evidence/student-challenge-mutations.json`).

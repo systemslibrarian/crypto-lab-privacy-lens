@@ -60,7 +60,12 @@ npm run test:student-mutations
 
 ## Build & Verify
 
-BUILD-AND-VERIFY-PLACEHOLDER
+- **Unit tests (Vitest): 46 tests in 6 files** — P-256's published generator and order, g^k against OpenSSL (node:crypto) and an independent BigInt curve, strict point parsing; ElGamal recomputed on the independent curve and the homomorphism over 1,000 random pairs; the PET on 1,000 equal and 1,000 unequal pairs, Bob's reply recomputed from its trace, the NDSS h-encoding, s = 0 refused, off-curve inputs refused, both invariants, the s = 1 recovery; cube rounding against a brute-force search, the injective encoding over all 49,152 values, the three-grid guarantees over 100,000 seeded pairs plus curated boundary pairs, the exact-boundary cases, two grids' failure; the triangles; the Challenge game, its exhaustive three-grid check over all 150 patch triangles, its closed-form predictions, fail-closed paths and shared fixtures; the RNG; the reading list.
+- **Native Python kit: 15 tests** — the same game; the page's cells of 200 points and 50 Bob draws; four of the page's real games replayed through the kit's programs (same questions, same answers); the worked program, starter and control; an oracle that offers `rules` and `ask` and nothing else in a separate process; caught misuse; answers sent as on the page; async programs; the 4-second limit; the `run_game.py` command. Passes on Python 3.13 and 3.14.
+- **Claims suite (Playwright): 22 tests** — six displayed-claim tests that re-derive each exhibit from its published evidence (every ciphertext, reply and decryption recomputed on an independent BigInt P-256; every cell by a brute-force nearest-centre search; the naive and private candidate sets; the broken modes; the boundary presets; the measurement; the negative-claim fixture with its three §4.1d assertions), a retirement and no-op-guard test, the reading section, and fourteen tests of the Challenge's identity, exact runs, fail-closed paths, lifecycle, sharing and accessibility states.
+- **Maintenance controls: 13 tests** on the workflow, pinning, provenance and the Python kit's sync, run before every build (21 node tests with the runner-pin and publish-request checks).
+- **Mutation ledgers: 29 of 29 killed** — 17 in `scripts/mutate.mjs` (the brief's four: s fixed to 1, the exponent subtracted the wrong way, decryption without the h^r cancellation, plaintexts compared instead of decrypting; then s = 0 allowed, no re-randomization, wrong cube rounding, a misplaced third grid, a colliding encoding, AND for OR, a wrong naive candidate set, a wrong recovered cell, an inverted narrowing, a wrong δ, both §4.1d bites and an accessibility bite) and 12 in `mutations/check-student-challenge.mjs` (inverted and widened scorer, one grid answered for three, the budget, off-map and malformed positions, an answer before a question, extra answer fields, sticky failure, Bob outside his cell, wrong rules, the random source). Evidence in `mutations/observed.json` and `docs/evidence/student-challenge-mutations.json`.
+- **Accessibility gate: 4 full-drive tests** — axe-core WCAG 2.1 A/AA, arithmetic and non-text contrast, reflow at 380px, scroll-region and focus oracles over every driven state in dark and light.
 
 ## Claim-to-evidence table
 
@@ -78,7 +83,7 @@ The brief is in [docs/brief.md](docs/brief.md); decisions made while building (t
 
 ## Performance
 
-Everything runs on the main thread. One PET is about ten P-256 scalar multiplications (a few milliseconds each in the browser). Exhibit 05's search asks 15 to 39 questions (measured over every triangle of the patch), i.e. up to 117 PETs, and yields to the browser between questions. The unblinded-recovery walk in exhibit 03 is at most 16,384 point additions.
+Everything runs on the main thread. One PET is about ten P-256 scalar multiplications (a few milliseconds each in the browser). Exhibit 05's search asks 5 to 39 questions (mean 17.6, measured over all 150 triangles of the patch), i.e. up to 117 PETs, and yields to the browser between questions. The unblinded-recovery walk in exhibit 03 is at most 16,384 point additions.
 
 ## Non-goals
 
