@@ -56,13 +56,13 @@ const mutations = [
   ["win radius widened", [[CHALLENGE, "const won = error <= WIN_RADIUS;", "const won = error <= WIN_RADIUS * 1.5;"]]],
   ["one grid answered for three", [[CHALLENGE, "const near = proximity(at, bob, ex.grids, webRandom).near;", "const near = proximity(at, bob, [0], webRandom).near;"]]],
   ["more questions than the budget", [[CHALLENGE, "if (asked >= BUDGET) throw new RangeError(BUDGET_MESSAGE);", "if (asked >= BUDGET + 1) throw new RangeError(BUDGET_MESSAGE);"]]],
-  ["positions off the map accepted", [[CHALLENGE, " && inMap({ x: v[0], y: v[1] });", ";"]]],
+  ["positions off the map accepted", [[CHALLENGE, " && inMap({ x: v[0], y: v[1] });", " && (inMap({ x: v[0], y: v[1] }) || true);"]]],
   ["a three-number position accepted", [[CHALLENGE, "Array.isArray(v) && v.length === 2 &&", "Array.isArray(v) && v.length >= 2 &&"]]],
   ["answer before a question accepted", [[CHALLENGE, "if (asked === 0) return fail(new Error(FIRST_MESSAGE));", "if (asked < 0) return fail(new Error(FIRST_MESSAGE));"]]],
   ["extra answer fields accepted", [[CHALLENGE, "Object.keys(o).length === 2 && ", ""]]],
   ["forgotten sticky failure", [[CHALLENGE, "    if (failure) throw failure;\n    if (closed)", "    if (closed)"]]],
   ["Bob outside his cell", [[CHALLENGE, "  if (u + v > 1) {", "  if (u + v > 2) {"]]],
-  ["rules name the wrong grids", [[CHALLENGE, "return { grids: [...EXERCISES[id].grids],", "return { grids: [0, 1, 2] as number[],"]]],
+  ["rules name the wrong grids", [[CHALLENGE, "return { grids: [...EXERCISES[id].grids],", "return { grids: [...EXERCISES[id === 'one-grid' ? 'three-grids' : id].grids],"]]],
   ["secrets not from crypto randomness", [[CHALLENGE, "const bytes = platform.randomBytes(GAME_BYTES);", "const bytes = platform.randomBytes(GAME_BYTES + 1).slice(0, GAME_BYTES);"]]],
 ];
 
