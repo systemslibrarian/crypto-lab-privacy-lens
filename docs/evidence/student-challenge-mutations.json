@@ -1,10 +1,10 @@
 {
-  "recordedAt": "2027-01-01T02:10:35.158Z",
+  "recordedAt": "2027-01-01T13:11:53.658Z",
   "baselinePassed": 11,
   "baselineBuildPassed": true,
   "baselineBundle": {
-    "file": "challenge-kit-CtFzuaCU.js index-Jqpp5u9C.js runtime-C4X0gNG3.js student-challenge-xebM_tbS.js",
-    "sha256": "023c6d8d8a8adced56b3f58431cdd0f91570b8b675d6c9e4934c3e44e1780925"
+    "file": "challenge-kit-CtFzuaCU.js index-Bnra1lHi.js runtime-C4X0gNG3.js student-challenge-Cj3OeSZH.js",
+    "sha256": "e85c717204d0e998dab02f8b853b02a4641cde391b14ae784f89f29f0d874cff"
   },
   "validationCommand": "npm run build",
   "sources": {
@@ -24,7 +24,7 @@
       "name": "inverted scorer",
       "owner": "The find-Bob Challenge the scorer: an answer within 0.6 of Bob wins, just outside loses",
       "failureMessages": [
-        "AssertionError: seed 7 dx 0: expected false to be true // Object.is equality\n    at /tmp/privacy-lens-challenge-mutations-YXgmZv/src/challenge/find-game.test.ts:60:50\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-privacy-lens/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: seed 7 dx 0: expected false to be true // Object.is equality\n    at /tmp/privacy-lens-challenge-mutations-kXePTv/src/challenge/find-game.test.ts:60:50\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-privacy-lens/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
         "The find-Bob Challenge the worked program wins exactly as predicted: three-grids every game, one-grid exactly when Bob is within 0.6 of his cell’s centre",
@@ -33,8 +33,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-CtFzuaCU.js index-CG7DlV4H.js runtime-C4X0gNG3.js student-challenge-D1Ihz5Ak.js",
-        "sha256": "93eb0218fdf43a6e0a63947634e3de43bd1dd0ef65f2dde4aabb758fef961fad"
+        "file": "challenge-kit-CtFzuaCU.js index-BsvugIWb.js runtime-C4X0gNG3.js student-challenge-Cn6Q0uyz.js",
+        "sha256": "ed993a72e553bcab2d4c8991c384b8c5879d8f7a1767f24b2a7f692c716863c6"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -46,7 +46,7 @@
       "name": "win radius widened",
       "owner": "The find-Bob Challenge the scorer: an answer within 0.6 of Bob wins, just outside loses",
       "failureMessages": [
-        "AssertionError: seed 7 dx 0.601: expected true to be false // Object.is equality\n    at /tmp/privacy-lens-challenge-mutations-YXgmZv/src/challenge/find-game.test.ts:60:50\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-privacy-lens/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: seed 7 dx 0.601: expected true to be false // Object.is equality\n    at /tmp/privacy-lens-challenge-mutations-kXePTv/src/challenge/find-game.test.ts:60:50\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-privacy-lens/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
         "The find-Bob Challenge the worked program wins exactly as predicted: three-grids every game, one-grid exactly when Bob is within 0.6 of his cell’s centre"
@@ -54,8 +54,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-CtFzuaCU.js index-DSfevhAp.js runtime-C4X0gNG3.js student-challenge-BWDgrFWS.js",
-        "sha256": "2821ce98511f60cc6063c6bd2cb0ff466a72f7d72ff44fd02b3878cac3d3d2cc"
+        "file": "challenge-kit-CtFzuaCU.js index-BFPUV6wR.js runtime-C4X0gNG3.js student-challenge-aTOCwhp9.js",
+        "sha256": "a95d0913ac2ac3ce8f31530c158703bd5bbc553bbc93f81ea7778d0eb34f5eaf"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -67,7 +67,7 @@
       "name": "one grid answered for three",
       "owner": "The find-Bob Challenge the worked program wins exactly as predicted: three-grids every game, one-grid exactly when Bob is within 0.6 of his cell’s centre",
       "failureMessages": [
-        "AssertionError: seed 1: expected false to be true // Object.is equality\n    at /tmp/privacy-lens-challenge-mutations-YXgmZv/src/challenge/find-game.test.ts:37:49\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-privacy-lens/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: seed 1: expected false to be true // Object.is equality\n    at /tmp/privacy-lens-challenge-mutations-kXePTv/src/challenge/find-game.test.ts:37:49\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-privacy-lens/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
         "The find-Bob Challenge each answer is the OR of real PETs: NEAR exactly when Alice shares a cell with Bob in a grid in play"
@@ -75,8 +75,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-CtFzuaCU.js index-DPC_-1Yd.js runtime-C4X0gNG3.js student-challenge-B4j1q6Ta.js",
-        "sha256": "379b3fdf47258e433b4078338400ccef76c68af15e89be1cf3645fcbc8ff3335"
+        "file": "challenge-kit-CtFzuaCU.js index-QhZIJgCE.js runtime-C4X0gNG3.js student-challenge-BzpIurte.js",
+        "sha256": "091301f19ebbcd50439eb7f2ff66f07fa85cc65251912fce3ec064301816c973"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -88,14 +88,14 @@
       "name": "more questions than the budget",
       "owner": "The find-Bob Challenge fails closed: a bad position, a position off the map, too many questions, an answer first, a malformed answer, sticky failure",
       "failureMessages": [
-        "Error: promise resolved \"{ near: false, asksLeft: -1 }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-privacy-lens/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-privacy-lens/node_modules/chai/index.js:1607:27)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-privacy-lens/node_modules/chai/index.js:1696:22)\n    at /tmp/privacy-lens-challenge-mutations-YXgmZv/src/challenge/find-game.test.ts:99:44\n    at process.processTicksAndRejections (node:internal/proces"
+        "Error: promise resolved \"{ near: false, asksLeft: -1 }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-privacy-lens/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-privacy-lens/node_modules/chai/index.js:1607:27)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-privacy-lens/node_modules/chai/index.js:1696:22)\n    at /tmp/privacy-lens-challenge-mutations-kXePTv/src/challenge/find-game.test.ts:99:44\n    at process.processTicksAndRejections (node:internal/proces"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-CtFzuaCU.js index-USe6FFwg.js runtime-C4X0gNG3.js student-challenge-e2MhnqZ8.js",
-        "sha256": "65add94a9e084bb138053f18bace5301f8fa4fc2cf202c820ce6b743d09d16de"
+        "file": "challenge-kit-CtFzuaCU.js index-DXeJy6z1.js runtime-C4X0gNG3.js student-challenge-CiwY-jQx.js",
+        "sha256": "53ac4fd38e8c7931c3aa66762bad1066113602aed2587c4ddde332893cc32d34"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -107,14 +107,14 @@
       "name": "positions off the map accepted",
       "owner": "The find-Bob Challenge fails closed: a bad position, a position off the map, too many questions, an answer first, a malformed answer, sticky failure",
       "failureMessages": [
-        "Error: expected [Function] to throw error including 'ask takes two numbers, x and y: oracl…' but got 'REFUSED — positions must lie on the m…'\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-privacy-lens/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-privacy-lens/node_modules/chai/index.js:1607:27)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-privacy-lens/node_modules/chai/index.js:1696:22)\n    at /tmp/privacy-lens-challenge-mutations-YXgmZv/src/challenge/find-game.test.ts:94:"
+        "Error: expected [Function] to throw error including 'ask takes two numbers, x and y: oracl…' but got 'REFUSED — positions must lie on the m…'\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-privacy-lens/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-privacy-lens/node_modules/chai/index.js:1607:27)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-privacy-lens/node_modules/chai/index.js:1696:22)\n    at /tmp/privacy-lens-challenge-mutations-kXePTv/src/challenge/find-game.test.ts:94:"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-CtFzuaCU.js index-C8vbmsQ4.js runtime-C4X0gNG3.js student-challenge-DFN32yGV.js",
-        "sha256": "b27b88e1bbe729392011d48ddd1e49ad73c370b41248657dc96e9678f2ae4cdb"
+        "file": "challenge-kit-CtFzuaCU.js index-C7vcR7Fv.js runtime-C4X0gNG3.js student-challenge-zHjKmM-G.js",
+        "sha256": "075c5ff1fe48f5812f9e4a641bcd62f7e1e859ef5a5f7f17eeaea0a1548a0fa1"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -126,14 +126,14 @@
       "name": "a three-number position accepted",
       "owner": "The find-Bob Challenge fails closed: a bad position, a position off the map, too many questions, an answer first, a malformed answer, sticky failure",
       "failureMessages": [
-        "Error: promise resolved \"{ near: false, asksLeft: 47 }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-privacy-lens/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-privacy-lens/node_modules/chai/index.js:1607:27)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-privacy-lens/node_modules/chai/index.js:1696:22)\n    at /tmp/privacy-lens-challenge-mutations-YXgmZv/src/challenge/find-game.test.ts:94:48\n    at process.processTicksAndRejections (node:internal/proces"
+        "Error: promise resolved \"{ near: false, asksLeft: 47 }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-privacy-lens/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-privacy-lens/node_modules/chai/index.js:1607:27)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-privacy-lens/node_modules/chai/index.js:1696:22)\n    at /tmp/privacy-lens-challenge-mutations-kXePTv/src/challenge/find-game.test.ts:94:48\n    at process.processTicksAndRejections (node:internal/proces"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-CtFzuaCU.js index-v8SRYrKZ.js runtime-C4X0gNG3.js student-challenge-D80UlNBb.js",
-        "sha256": "4bf0578f505643b291e9e1792d6b4705656874b83a5bf2b4a85469b5eb9928fe"
+        "file": "challenge-kit-CtFzuaCU.js index-D1K4KMxw.js runtime-C4X0gNG3.js student-challenge-DYUfBPOa.js",
+        "sha256": "ddd179fbef93ce3e2ad8c1ab01872de551c4fbbcf28a53210f6455a6d436f193"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -145,14 +145,14 @@
       "name": "answer before a question accepted",
       "owner": "The find-Bob Challenge fails closed: a bad position, a position off the map, too many questions, an answer first, a malformed answer, sticky failure",
       "failureMessages": [
-        "Error: promise resolved \"{ won: false, title: 'Not found', …(3) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-privacy-lens/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-privacy-lens/node_modules/chai/index.js:1607:27)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-privacy-lens/node_modules/chai/index.js:1696:22)\n    at /tmp/privacy-lens-challenge-mutations-YXgmZv/src/challenge/find-game.test.ts:103:47\n    at process.processTicksAndRejections (node:int"
+        "Error: promise resolved \"{ won: false, title: 'Not found', …(3) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-privacy-lens/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-privacy-lens/node_modules/chai/index.js:1607:27)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-privacy-lens/node_modules/chai/index.js:1696:22)\n    at /tmp/privacy-lens-challenge-mutations-kXePTv/src/challenge/find-game.test.ts:103:47\n    at process.processTicksAndRejections (node:int"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-CtFzuaCU.js index-DQDpe177.js runtime-C4X0gNG3.js student-challenge-JRLof10W.js",
-        "sha256": "0d1d99f0d7d5fc23cb28bd7d763386a947a8c52080df1adc1c3995726378287b"
+        "file": "challenge-kit-CtFzuaCU.js index-CKlNJYVz.js runtime-C4X0gNG3.js student-challenge-BiYj1aSh.js",
+        "sha256": "0dadfca3e298910fb25aa57a08aad53b6eb400cbba572741bf4bf8ce534fc61a"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -164,14 +164,14 @@
       "name": "extra answer fields accepted",
       "owner": "The find-Bob Challenge fails closed: a bad position, a position off the map, too many questions, an answer first, a malformed answer, sticky failure",
       "failureMessages": [
-        "Error: promise resolved \"{ won: false, title: 'Not found', …(3) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-privacy-lens/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-privacy-lens/node_modules/chai/index.js:1607:27)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-privacy-lens/node_modules/chai/index.js:1696:22)\n    at /tmp/privacy-lens-challenge-mutations-YXgmZv/src/challenge/find-game.test.ts:107:43\n    at process.processTicksAndRejections (node:int"
+        "Error: promise resolved \"{ won: false, title: 'Not found', …(3) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-privacy-lens/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-privacy-lens/node_modules/chai/index.js:1607:27)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-privacy-lens/node_modules/chai/index.js:1696:22)\n    at /tmp/privacy-lens-challenge-mutations-kXePTv/src/challenge/find-game.test.ts:107:43\n    at process.processTicksAndRejections (node:int"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-CtFzuaCU.js index-C7FIDyes.js runtime-C4X0gNG3.js student-challenge-DUh9JUJR.js",
-        "sha256": "f321698497e532fd2adf0b53397663e2c5451a97977d787de258cad26e5cf9f6"
+        "file": "challenge-kit-CtFzuaCU.js index-ONbL-8Ve.js runtime-C4X0gNG3.js student-challenge-CT-L2gJ-.js",
+        "sha256": "3b315da483fbcee039ea6b0dcf08ffa2f4fd5401cf71d5cdcfef03a510ceb388"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -183,14 +183,14 @@
       "name": "forgotten sticky failure",
       "owner": "The find-Bob Challenge fails closed: a bad position, a position off the map, too many questions, an answer first, a malformed answer, sticky failure",
       "failureMessages": [
-        "Error: promise resolved \"{ near: false, asksLeft: 47 }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-privacy-lens/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-privacy-lens/node_modules/chai/index.js:1607:27)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-privacy-lens/node_modules/chai/index.js:1696:22)\n    at /tmp/privacy-lens-challenge-mutations-YXgmZv/src/challenge/find-game.test.ts:95:42\n    at process.processTicksAndRejections (node:internal/proces"
+        "Error: promise resolved \"{ near: false, asksLeft: 47 }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-privacy-lens/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-privacy-lens/node_modules/chai/index.js:1607:27)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-privacy-lens/node_modules/chai/index.js:1696:22)\n    at /tmp/privacy-lens-challenge-mutations-kXePTv/src/challenge/find-game.test.ts:95:42\n    at process.processTicksAndRejections (node:internal/proces"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-CtFzuaCU.js index-BsDbK8H2.js runtime-C4X0gNG3.js student-challenge-EExlh6Bm.js",
-        "sha256": "d193efaa3882aa6be52a10b66310b7a8dd4c7f0fa4e83183576dbe3e5c065ee3"
+        "file": "challenge-kit-CtFzuaCU.js index-BBdrK_Qd.js runtime-C4X0gNG3.js student-challenge-VZ2nBEf3.js",
+        "sha256": "83ba36aa4e7fb8d4fd732393a8804828ea89a8291b4f56f982628ed6ccdd1382"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -202,7 +202,7 @@
       "name": "Bob outside his cell",
       "owner": "The find-Bob Challenge Bob is drawn from 16 bytes, always inside the patch cell the first word names",
       "failureMessages": [
-        "AssertionError: expected { q: -1, r: 1 } to deeply equal { q: +0, r: +0 }\n    at /tmp/privacy-lens-challenge-mutations-YXgmZv/src/challenge/find-game.test.ts:87:30\n    at file:///home/claude/crypto-lab-privacy-lens/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/claude/crypto-lab-privacy-lens/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///home/claude/crypto-lab-privacy-lens/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/claude/crypto-lab-privacy-lens/node_modules/vit"
+        "AssertionError: expected { q: -1, r: 1 } to deeply equal { q: +0, r: +0 }\n    at /tmp/privacy-lens-challenge-mutations-kXePTv/src/challenge/find-game.test.ts:87:30\n    at file:///home/claude/crypto-lab-privacy-lens/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/claude/crypto-lab-privacy-lens/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///home/claude/crypto-lab-privacy-lens/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/claude/crypto-lab-privacy-lens/node_modules/vit"
       ],
       "otherFailures": [
         "shared browser/Python fixtures cases.json: real games, the questions each program asked, the PET answers, its answer and the outcome"
@@ -210,8 +210,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-CtFzuaCU.js index-2ReQV4Oh.js runtime-C4X0gNG3.js student-challenge-CzUzabLK.js",
-        "sha256": "1f25cc0040d5a301a23db61668a91e0cd15b63d06ac24e3fb8cc1d83f09fcc94"
+        "file": "challenge-kit-CtFzuaCU.js index-GXDfb0kp.js runtime-C4X0gNG3.js student-challenge-_junTdHi.js",
+        "sha256": "e7f5a86bf23fde5a4758f583d256c27c193e52f76aff90ce4e0a6f2cdebe90bd"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -223,7 +223,7 @@
       "name": "rules name the wrong grids",
       "owner": "The find-Bob Challenge rules() is free and names the grids in play; each answer is one bit with the questions left",
       "failureMessages": [
-        "AssertionError: expected { grids: [ +0, 1, 2 ], …(4) } to match object { grids: [ +0 ], budget: 48, …(1) }\n(2 matching properties omitted from actual)\n    at Proxy.<anonymous> (file:///home/claude/crypto-lab-privacy-lens/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1767:10)\n    at Proxy.<anonymous> (file:///home/claude/crypto-lab-privacy-lens/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///home/claude/crypto-lab-privacy-lens/node_modules/chai/index.js:1737:25)\n    at /tmp/privacy-lens-challenge-mutations-YXgmZv/src/challenge/find-game.test.ts"
+        "AssertionError: expected { grids: [ +0, 1, 2 ], …(4) } to match object { grids: [ +0 ], budget: 48, …(1) }\n(2 matching properties omitted from actual)\n    at Proxy.<anonymous> (file:///home/claude/crypto-lab-privacy-lens/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1767:10)\n    at Proxy.<anonymous> (file:///home/claude/crypto-lab-privacy-lens/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///home/claude/crypto-lab-privacy-lens/node_modules/chai/index.js:1737:25)\n    at /tmp/privacy-lens-challenge-mutations-kXePTv/src/challenge/find-game.test.ts"
       ],
       "otherFailures": [
         "The find-Bob Challenge the worked program wins exactly as predicted: three-grids every game, one-grid exactly when Bob is within 0.6 of his cell’s centre"
@@ -231,8 +231,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-CtFzuaCU.js index-BgfVDvxu.js runtime-C4X0gNG3.js student-challenge-CSqBawVs.js",
-        "sha256": "2170f51d66fe6a77cb7f79b49e33f1055dd8306f4a09274e1f7855a766ea6cac"
+        "file": "challenge-kit-CtFzuaCU.js index-C_B6v0xf.js runtime-C4X0gNG3.js student-challenge-DNG7hcYB.js",
+        "sha256": "51dbb2dc325f2c0b78d2bdf17d19fd8d92ec5c606665525bba03292205e5a194"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -244,14 +244,14 @@
       "name": "secrets not from crypto randomness",
       "owner": "The find-Bob Challenge draws exactly 16 random bytes per game and refuses a bad random source",
       "failureMessages": [
-        "AssertionError: expected 17 to be 16 // Object.is equality\n    at Object.randomBytes (/tmp/privacy-lens-challenge-mutations-YXgmZv/src/challenge/find-game.test.ts:139:81)\n    at createFindGame (/tmp/privacy-lens-challenge-mutations-YXgmZv/src/challenge/find-game.ts:84:26)\n    at /tmp/privacy-lens-challenge-mutations-YXgmZv/src/challenge/find-game.test.ts:139:11\n    at file:///home/claude/crypto-lab-privacy-lens/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/claude/crypto-lab-privacy-lens/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///home/cl"
+        "AssertionError: expected 17 to be 16 // Object.is equality\n    at Object.randomBytes (/tmp/privacy-lens-challenge-mutations-kXePTv/src/challenge/find-game.test.ts:139:81)\n    at createFindGame (/tmp/privacy-lens-challenge-mutations-kXePTv/src/challenge/find-game.ts:84:26)\n    at /tmp/privacy-lens-challenge-mutations-kXePTv/src/challenge/find-game.test.ts:139:11\n    at file:///home/claude/crypto-lab-privacy-lens/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/claude/crypto-lab-privacy-lens/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///home/cl"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-CtFzuaCU.js index-sQNzUShR.js runtime-C4X0gNG3.js student-challenge-COg0CZuo.js",
-        "sha256": "35ce7ebbad3ca3196d391382d9c59cf4d0d5ce51a20ab06d7dece63a29d9a1de"
+        "file": "challenge-kit-CtFzuaCU.js index-CSazwwNJ.js runtime-C4X0gNG3.js student-challenge-C0pD_cu-.js",
+        "sha256": "31e5a7f6f3e2e6dece85fa1c4945dd1f1917497b3377549815145266a7b7992a"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -262,8 +262,8 @@
   ],
   "restoredPassed": 11,
   "restoredBundle": {
-    "file": "challenge-kit-CtFzuaCU.js index-Jqpp5u9C.js runtime-C4X0gNG3.js student-challenge-xebM_tbS.js",
-    "sha256": "023c6d8d8a8adced56b3f58431cdd0f91570b8b675d6c9e4934c3e44e1780925"
+    "file": "challenge-kit-CtFzuaCU.js index-Bnra1lHi.js runtime-C4X0gNG3.js student-challenge-Cj3OeSZH.js",
+    "sha256": "e85c717204d0e998dab02f8b853b02a4641cde391b14ae784f89f29f0d874cff"
   },
   "restored": true,
   "allKilled": true
