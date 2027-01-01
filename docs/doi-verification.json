@@ -1,0 +1,110 @@
+{
+  "checkedUtc": "2026-12-31",
+  "scope": "Bibliographic checks for every entry in src/reading.json: each DOI resolves in OpenAlex (api.openalex.org/works/doi:…) with the cited title, ordered authors, venue, year and pages. The NDSS 2011 paper has no DOI: OpenAlex W2394957549 records none, and the symposium's own copy is linked. Lipmaa (CL15863), Gelles–Ostrovsky–Winoto (EP2012-0378) and Patsakis–Kotzanikolaou–Bouroche (EP2015-0917) are in the Master Catalog under the Paper IDs the brief gives; the NDSS paper is in the intake folder; ElGamal and Polakis et al. were not looked up in the catalog. Notes were written from the sections read (NDSS §3, §3.1; Lipmaa §5, Protocol 3, Theorem 4; the abstracts of Gelles et al. and Patsakis et al. from the library copies; the OpenAlex abstract of Polakis et al.; OpenAlex metadata only for ElGamal).",
+  "records": [
+    {
+      "doi": null,
+      "officialSource": "https://www.ndss-symposium.org/wp-content/uploads/2017/09/nara.pdf",
+      "title": "Location Privacy via Private Proximity Testing",
+      "authors": [
+        "Arvind Narayanan",
+        "Narendran Thiagarajan",
+        "Mugdha Lakhani",
+        "Michael Hamburg",
+        "Dan Boneh"
+      ],
+      "year": 2011,
+      "openalexId": "W2394957549",
+      "venue": "Network and Distributed System Security Symposium (NDSS)",
+      "noDoiReason": "NDSS 2011 papers carry no DOI; OpenAlex W2394957549 records none. The symposium publishes the paper at this official URL.",
+      "catalogId": null,
+      "catalogNote": "Intake folder copy (brief: 'intake (new)'); read from Drive.",
+      "citation": "Arvind Narayanan, Narendran Thiagarajan, Mugdha Lakhani, Michael Hamburg and Dan Boneh, “Location Privacy via Private Proximity Testing,” Network and Distributed System Security Symposium (NDSS) 2011.",
+      "officialSourceChecked": "HTTP 200 on 2026-12-31",
+      "checkedUtc": "2026-12-31"
+    },
+    {
+      "doi": "10.1007/978-3-540-40061-5_27",
+      "title": "Verifiable Homomorphic Oblivious Transfer and Private Equality Test",
+      "authors": [
+        "Helger Lipmaa"
+      ],
+      "year": 2003,
+      "openalexId": "W1483086566",
+      "venue": "Lecture Notes in Computer Science",
+      "pages": "416-433",
+      "catalogId": "CL15863",
+      "citation": "Helger Lipmaa, “Verifiable Homomorphic Oblivious Transfer and Private Equality Test,” Advances in Cryptology — ASIACRYPT 2003, LNCS, pp. 416–433.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-540-40061-5_27",
+      "checkedUtc": "2026-12-31"
+    },
+    {
+      "doi": "10.1109/TIT.1985.1057074",
+      "title": "A public key cryptosystem and a signature scheme based on discrete logarithms",
+      "authors": [
+        "Taher ElGamal"
+      ],
+      "year": 1985,
+      "openalexId": "W2108834246",
+      "venue": "IEEE Transactions on Information Theory",
+      "pages": "469-472",
+      "catalogId": null,
+      "citation": "Taher ElGamal, “A public key cryptosystem and a signature scheme based on discrete logarithms,” IEEE Transactions on Information Theory 31(4), 1985, pp. 469–472.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/TIT.1985.1057074",
+      "checkedUtc": "2026-12-31"
+    },
+    {
+      "doi": "10.1007/978-3-642-31585-5_48",
+      "title": "Multiparty Proximity Testing with Dishonest Majority from Equality Testing",
+      "authors": [
+        "Ran Gelles",
+        "Rafail Ostrovsky",
+        "Kina Winoto"
+      ],
+      "year": 2012,
+      "openalexId": "W127830581",
+      "venue": "Lecture Notes in Computer Science",
+      "pages": "537-548",
+      "catalogId": "EP2012-0378",
+      "citation": "Ran Gelles, Rafail Ostrovsky and Kina Winoto, “Multiparty Proximity Testing with Dishonest Majority from Equality Testing,” Automata, Languages, and Programming (ICALP 2012), LNCS, pp. 537–548.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-642-31585-5_48",
+      "checkedUtc": "2026-12-31"
+    },
+    {
+      "doi": "10.1007/978-3-319-24858-5_11",
+      "title": "Private Proximity Testing on Steroids: An NTRU-based Protocol",
+      "authors": [
+        "Constantinos Patsakis",
+        "Panayiotis Kotzanikolaou",
+        "Mélanie Bouroche"
+      ],
+      "year": 2015,
+      "openalexId": "W2250255830",
+      "venue": "Lecture Notes in Computer Science",
+      "pages": "172-184",
+      "catalogId": "EP2015-0917",
+      "citation": "Constantinos Patsakis, Panayiotis Kotzanikolaou and Mélanie Bouroche, “Private Proximity Testing on Steroids: An NTRU-based Protocol,” Security and Trust Management (STM 2015), LNCS, pp. 172–184.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-319-24858-5_11",
+      "checkedUtc": "2026-12-31"
+    },
+    {
+      "doi": "10.1145/2810103.2813605",
+      "title": "Where's Wally? Precise User Discovery Attacks in Location Proximity Services",
+      "authors": [
+        "Iasonas Polakis",
+        "George Argyros",
+        "Theofilos Petsios",
+        "Suphannee Sivakorn",
+        "Angelos Dennis Keromytis"
+      ],
+      "year": 2015,
+      "openalexId": "W2026553318",
+      "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS)",
+      "pages": "817-828",
+      "catalogId": null,
+      "citation": "Iasonas Polakis, George Argyros, Theofilos Petsios, Suphannee Sivakorn and Angelos D. Keromytis, “Where’s Wally? Precise User Discovery Attacks in Location Proximity Services,” ACM CCS 2015, pp. 817–828.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/2810103.2813605",
+      "checkedUtc": "2026-12-31"
+    }
+  ]
+}

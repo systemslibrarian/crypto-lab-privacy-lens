@@ -1,0 +1,53 @@
+[
+  {
+    "label": "The construction",
+    "citation": "Arvind Narayanan, Narendran Thiagarajan, Mugdha Lakhani, Michael Hamburg and Dan Boneh, “Location Privacy via Private Proximity Testing,” Network and Distributed System Security Symposium (NDSS) 2011.",
+    "doi": null,
+    "catalogId": null,
+    "checkedUtc": "2026-12-31",
+    "officialSource": "https://www.ndss-symposium.org/wp-content/uploads/2017/09/nara.pdf",
+    "linkLabel": "NDSS 2011 paper (official copy)",
+    "noDoiReason": "NDSS 2011 papers carry no DOI; OpenAlex W2394957549 records none. The symposium publishes the paper at this official URL.",
+    "note": "The question: The source of the whole design: proximity testing reduced to private equality tests on the cells of three offset hexagonal grids, so that each phone learns only whether its friend is near. The naive approach: Starts from location services that make each phone send its position to a server, and sets the goal of revealing nothing about either friend’s location beyond proximity; even an ideal “within a distance” answer, it notes, lets a friend who moves around find a stationary user. The private equality test: Section 3.1, Protocol 1: the same test in the asymmetric two-message form used here, with s chosen non-zero, and the warning that a malicious Bob can send an encryption of zero to look nearby. Choosing the grid: Section 3: three hexagonal grids offset from one another; friends within δ, half a cell’s height, always share a cell in some grid, and friends at least γδ apart, γ = 4/√3, learn nothing beyond “not within δ”. It also explains why two grids are not enough. What the bit leaks: Defines its functionality on cells precisely because a “within distance δ” answer lets a friend triangulate by moving, and notes that crossing a grid boundary while moving can still be observed. Challenge: The three grids the Challenge answers with, and the triangles their edges cut the plane into — the finest region any set of answers can reach."
+  },
+  {
+    "label": "The equality test",
+    "citation": "Helger Lipmaa, “Verifiable Homomorphic Oblivious Transfer and Private Equality Test,” Advances in Cryptology — ASIACRYPT 2003, LNCS, pp. 416–433.",
+    "doi": "10.1007/978-3-540-40061-5_27",
+    "catalogId": "CL15863",
+    "checkedUtc": "2026-12-31",
+    "note": "The private equality test: The homomorphic private equality test (Protocol 3): the chooser sends an encryption of her value, the sender multiplies the encrypted difference by a random s and re-randomizes it, and the chooser learns only whether it decrypts to zero. Theorem 4 gives its correctness and sender privacy for a group of public prime order."
+  },
+  {
+    "label": "The encryption",
+    "citation": "Taher ElGamal, “A public key cryptosystem and a signature scheme based on discrete logarithms,” IEEE Transactions on Information Theory 31(4), 1985, pp. 469–472.",
+    "doi": "10.1109/TIT.1985.1057074",
+    "catalogId": null,
+    "checkedUtc": "2026-12-31",
+    "note": "The private equality test: The public-key encryption underneath, here with the message in the exponent so that ciphertexts can be added and scaled; decryption gives g^m, and the test only asks whether that is the identity."
+  },
+  {
+    "label": "More than two friends",
+    "citation": "Ran Gelles, Rafail Ostrovsky and Kina Winoto, “Multiparty Proximity Testing with Dishonest Majority from Equality Testing,” Automata, Languages, and Programming (ICALP 2012), LNCS, pp. 537–548.",
+    "doi": "10.1007/978-3-642-31585-5_48",
+    "catalogId": "EP2012-0378",
+    "checkedUtc": "2026-12-31",
+    "note": "The private equality test: Builds proximity testing for groups of friends from equality tests on ElGamal ciphertexts, with no honest majority — the direction this page names and does not build."
+  },
+  {
+    "label": "A lattice-based alternative",
+    "citation": "Constantinos Patsakis, Panayiotis Kotzanikolaou and Mélanie Bouroche, “Private Proximity Testing on Steroids: An NTRU-based Protocol,” Security and Trust Management (STM 2015), LNCS, pp. 172–184.",
+    "doi": "10.1007/978-3-319-24858-5_11",
+    "catalogId": "EP2015-0917",
+    "checkedUtc": "2026-12-31",
+    "note": "Choosing the grid: Keeps the idea that proximity is one bit of information and replaces the discrete-log equality test with a faster one based on the NTRU lattice cryptosystem."
+  },
+  {
+    "label": "The attack on deployed services",
+    "citation": "Iasonas Polakis, George Argyros, Theofilos Petsios, Suphannee Sivakorn and Angelos D. Keromytis, “Where’s Wally? Precise User Discovery Attacks in Location Proximity Services,” ACM CCS 2015, pp. 817–828.",
+    "doi": "10.1145/2810103.2813605",
+    "catalogId": null,
+    "checkedUtc": "2026-12-31",
+    "note": "What the bit leaks: Attacks deployed location-proximity services: answers to “is this user near?” asked from attacker-chosen places pinpoint users, with proved bounds on how many queries it takes — the danger this exhibit measures against a private test. Challenge: The attack the Challenge asks for: choose where to ask from so that each one-bit answer cuts the possible positions, and count the questions it takes."
+  }
+]
