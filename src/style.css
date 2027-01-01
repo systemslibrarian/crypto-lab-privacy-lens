@@ -677,3 +677,8 @@ html[data-theme="light"] .legend-swatch.sw-grid-2 { border-top-color: #5b3fa0; }
 .scope-note { margin: 2rem 0 1.5rem; padding: .8rem 1rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
 .scope-note h2 { margin: 0 0 .4rem; font-size: 1.15rem; }
 .scope-note ul { margin: 0; padding-left: 1.2rem; display: grid; gap: .3rem; color: var(--text-dim); }
+
+/* Review L2: the threat-model comprehension check. */
+.check-item { border: 1px solid var(--border); border-radius: 8px; padding: .5rem .8rem; margin: .6rem 0; }
+.check-item legend { padding: 0 .3rem; }
+.radio-control { display: inline-flex; align-items: center; gap: .35rem; margin-right: 1.2rem; min-height: 24px; }

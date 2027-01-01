@@ -1,7 +1,7 @@
 import { keygen } from '../elgamal/exp';
 import { CELL_RANGE, CELL_REFUSED, encodeCell, type Cell } from '../grid/hex';
 import { decodePoint, encodePoint, PointError, webRandom } from '../group/ec';
-import { aliceDecide, aliceQuery, bobFakeEqual, bobRespond, describeResult, S_ZERO_REFUSED, type PetQuery } from '../pet/protocol';
+import { aliceDecide, aliceQuery, bobFakeEqual, bobRespond, describeResult, IdentityComponentError, S_ZERO_REFUSED, type PetQuery } from '../pet/protocol';
 import { recoverUnblinded } from '../pet/unblinded';
 import { cellText, retireOnChange, shortHex } from './common';
 import { brokenBadge, control, h, numberInput, panelIntro, rawData, readNumber, select, selectWrap, threatModel, verdict } from './dom';
@@ -89,14 +89,14 @@ export function renderPetPanel(root: HTMLElement): void {
         tag = 'fake-equal';
       } else {
         const good = d.equal === cellsEqual;
-        outcome = good ? verdict('pass', d.equal ? 'EQUAL — the decryption is the identity. Bob learned nothing; Alice learned that the cells match.' : 'NOT EQUAL — the decryption is a random point other than the identity. Alice learned that the cells differ, and nothing about Bob’s cell.') : verdict('fail', 'THE TEST GAVE THE WRONG ANSWER.');
+        outcome = good ? verdict('pass', d.equal ? 'EQUAL — the decryption is the identity. Alice learned that the cells match; under DDH with both sides semi-honest, Bob learned no plaintext information about Alice’s cell.' : 'NOT EQUAL — the decryption is a point other than the identity, within 2⁻¹²⁸ of uniform. Alice learned that the cells differ, and no plaintext information about Bob’s cell.') : verdict('fail', 'THE TEST GAVE THE WRONG ANSWER.');
         tag = good ? (d.equal ? 'equal' : 'not-equal') : 'wrong';
       }
     } catch (e) {
-      const message = e instanceof PointError || (e instanceof RangeError && e.message === S_ZERO_REFUSED) ? e.message : `REFUSED — ${(e as Error).message}`;
+      const message = e instanceof PointError || e instanceof IdentityComponentError || (e instanceof RangeError && e.message === S_ZERO_REFUSED) ? e.message : `REFUSED — ${(e as Error).message}`;
       steps.push(h('li', { class: 'step' }, h('p', { class: 'step-head' }, h('strong', {}, '3. Bob checks — and stops.'), ` ${message}`)));
       outcome = verdict('fail', message);
-      tag = e instanceof PointError ? 'refused-point' : 'refused-s-zero';
+      tag = e instanceof PointError ? 'refused-point' : e instanceof IdentityComponentError ? 'refused-identity' : 'refused-s-zero';
       data.refused = message;
     }
     out.replaceChildren(

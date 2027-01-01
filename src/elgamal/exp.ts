@@ -2,7 +2,7 @@
  * Exponential ("lifted") ElGamal on P-256 — Lipmaa's E_K(m; r) = (m·h^r, g^r)
  * with the message carried in the exponent, written here in the usual order:
  *
- *   key        x uniform in [1, n−1],  h = g^x
+ *   key        x in [1, n−1] (negligible bias: group/ec.ts scalarFrom),  h = g^x
  *   Enc(m; r)  = (c1, c2) = (g^r, g^m · h^r)
  *   Dec(c)     = c2 / c1^x = g^m            (no discrete log is taken)
  *

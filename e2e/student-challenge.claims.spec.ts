@@ -162,7 +162,7 @@ test('the quick reference and the cards describe this game, and the starter neve
   for (const id of EXERCISES) {
     await select(page, id);
     const predict = page.locator('#student-card dt', { hasText: 'Predict before you run' }).locator('xpath=following-sibling::dd[1]');
-    await expect(predict).toContainText('with one bit per answer, can Alice find Bob to within 0.6');
+    await expect(predict).toContainText('with one bit per answer (this game’s OR-only oracle), can Alice find Bob to within 0.6');
   }
   await page.locator('#student-code').fill(SIMPLE);
   for (const id of EXERCISES) {

@@ -72,7 +72,11 @@ export function decodePoint(h: string): Point {
   return P;
 }
 
-/** A uniform scalar in [lo, n − 1] from 48 random bytes (bias below 2^-128), drawn by rejection-free reduction. */
+/**
+ * A scalar in [lo, n − 1] from 48 random bytes by reduction: 384 uniform bits mod (n − lo).
+ * NOT exactly uniform — its statistical distance from uniform is below (n − lo) / 2^384 < 2^−128,
+ * a negligible bias (review L4, 2027-01-01). No rejection loop, so every draw costs exactly 48 bytes.
+ */
 export function scalarFrom(bytes: Uint8Array, lo: bigint): bigint {
   if (bytes.length !== 48) throw new RangeError('a scalar needs 48 random bytes');
   let x = 0n;

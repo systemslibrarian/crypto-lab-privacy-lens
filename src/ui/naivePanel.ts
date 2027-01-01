@@ -25,10 +25,14 @@ export function renderNaivePanel(root: HTMLElement): void {
     // Naive: Bob's cell of Grid 1 travels in the clear. Whoever reads it knows Bob is in that hexagon.
     const sent = cellOf(0, b);
     const naive: Triangle[] = MAP_TRIANGLES.filter((t) => sameCell(t.cells[0], sent));
-    // PET: Alice learns only NEAR or not; Bob could be in any triangle that gives that answer.
+    // PET: Alice's output is one decrypted equality result per grid (review L1). Bob could be in any
+    // triangle that gives the same three results. The OR-only view keeps just NEAR / not near.
     const r = proximity(ALICE, b);
-    const pet: Triangle[] = MAP_TRIANGLES.filter((t) => GRIDS.some((k) => sameCell(t.cells[k], cellOf(k, ALICE))) === r.near);
+    const results = r.tests.map((t) => t.equal);
+    const pet: Triangle[] = MAP_TRIANGLES.filter((t) => GRIDS.every((k) => sameCell(t.cells[k], cellOf(k, ALICE)) === results[k]));
+    const orOnly: Triangle[] = MAP_TRIANGLES.filter((t) => GRIDS.some((k) => sameCell(t.cells[k], cellOf(k, ALICE))) === r.near);
     const bobInPet = pet.some((t) => GRIDS.every((k) => sameCell(t.cells[k], cellOf(k, b))));
+    const resultText = r.tests.map((t) => `grid ${t.grid + 1} ${t.equal ? 'EQUAL' : 'not equal'}`).join(', ');
     out.replaceChildren(
       h('div', { class: 'two-maps' },
         h('div', {},
@@ -38,8 +42,8 @@ export function renderNaivePanel(root: HTMLElement): void {
         ),
         h('div', {},
           h('h3', {}, 'Private proximity test'),
-          h('p', { class: 'msg-label' }, 'On the wire: ', h('code', {}, `${shortHex(r.tests[0].query.c.c1)} …`), ` — six curve points from Alice, six from Bob; Alice reads ${r.near ? 'NEAR' : 'not near'}.`),
-          drawMap({ id: 'nv-map-pet', title: 'What the private test tells Alice', description: `Alice learned ${r.near ? 'NEAR' : 'not near'}; the shaded triangles are every place Bob could be that gives that answer.`, grids: GRIDS, triangles: pet, marks: [{ at: ALICE, label: 'A', kind: 'alice' }] }),
+          h('p', { class: 'msg-label' }, 'On the wire: ', h('code', {}, `${shortHex(r.tests[0].query.c.c1)} …`), ` — six curve points from Alice, six from Bob; Alice decrypts three equality results: ${resultText}.`),
+          drawMap({ id: 'nv-map-pet', title: 'What the private test tells Alice', description: `Alice’s output is three equality results — ${resultText}; the shaded triangles are every place Bob could be that gives those three results.`, grids: GRIDS, triangles: pet, marks: [{ at: ALICE, label: 'A', kind: 'alice' }] }),
         ),
       ),
       mapLegend(['grids', 'candidates', 'pins']),
@@ -50,22 +54,25 @@ export function renderNaivePanel(root: HTMLElement): void {
           h('tbody', {},
             h('tr', { 'data-reader': 'server' }, h('th', { scope: 'row' }, 'The relaying server'),
               h('td', { 'data-field': 'naive-server' }, `${naive.length} triangles, area ${areaOf(naive.length)} (${pctOf(naive.length)} of the map)`),
-              h('td', { 'data-field': 'pet-server' }, `${MAP_TRIANGLES.length} triangles, area ${areaOf(MAP_TRIANGLES.length)} (100% — nothing learned)`)),
-            h('tr', { 'data-reader': 'alice' }, h('th', { scope: 'row' }, 'Alice'),
+              h('td', { 'data-field': 'pet-server' }, `${MAP_TRIANGLES.length} triangles, area ${areaOf(MAP_TRIANGLES.length)} (100%) — no plaintext location information in what it relays, under DDH with both phones semi-honest; it still sees that they talked, when, and from which addresses`)),
+            h('tr', { 'data-reader': 'alice' }, h('th', { scope: 'row' }, 'Alice — the protocol’s output: three equality results'),
               h('td', { 'data-field': 'naive-alice' }, `${naive.length} triangles, area ${areaOf(naive.length)} (${pctOf(naive.length)} of the map)`),
               h('td', { 'data-field': 'pet-alice' }, `${pet.length} triangles, area ${areaOf(pet.length)} (${pctOf(pet.length)} of the map)`)),
+            h('tr', { 'data-reader': 'alice-or-only', 'data-view': 'or-only' }, h('th', { scope: 'row' }, 'Alice — OR-only teaching view (NEAR / not near; not a leakage bound)'),
+              h('td', {}, '—'),
+              h('td', { 'data-field': 'pet-alice-or' }, `${orOnly.length} triangles, area ${areaOf(orOnly.length)} (${pctOf(orOnly.length)} of the map)`)),
           ),
         ),
       ),
       verdict('alarm', `NAIVE: THE SERVER AND ALICE BOTH KNOW BOB IS IN ONE HEXAGON (${areaOf(naive.length)} square units) — near or not.`),
       bobInPet && r.tests.every((t) => t.equal === t.cellsEqual)
-        ? verdict('pass', `PRIVATE TEST: the server learned nothing, and Alice learned one answer — ${r.near ? 'NEAR' : 'not near'} — which leaves ${pctOf(pet.length)} of the map possible.`)
+        ? verdict('pass', `PRIVATE TEST: Alice’s output is three equality results — ${resultText} — which leave ${pctOf(pet.length)} of the map possible (their OR alone, ${r.near ? 'NEAR' : 'not near'}, would leave ${pctOf(orOnly.length)}). Under DDH with both phones semi-honest, the relaying server got no plaintext location information.`)
         : verdict('fail', 'THE PRIVATE TEST DISAGREED WITH THE CELLS.'),
-      rawData('nv-raw', 'Both readers’ candidate sets as data', { alice: ALICE, bob: b, naiveCell: sent, near: r.near, naiveCandidates: naive.map((t) => t.id), petCandidates: pet.map((t) => t.id), mapTriangles: MAP_TRIANGLES.length }),
+      rawData('nv-raw', 'Both readers’ candidate sets as data', { alice: ALICE, bob: b, naiveCell: sent, near: r.near, results, naiveCandidates: naive.map((t) => t.id), petCandidates: pet.map((t) => t.id), orOnlyCandidates: orOnly.map((t) => t.id), mapTriangles: MAP_TRIANGLES.length }),
     );
     const vs = out.querySelectorAll('.verdict');
     vs[0]?.setAttribute('data-verdict', 'naive-exposed');
-    vs[1]?.setAttribute('data-verdict', bobInPet ? 'pet-one-answer' : 'pet-mismatch');
+    vs[1]?.setAttribute('data-verdict', bobInPet ? 'pet-three-results' : 'pet-mismatch');
     retire.mark();
   }
   run.addEventListener('click', render);
@@ -73,16 +80,16 @@ export function renderNaivePanel(root: HTMLElement): void {
     panelIntro(
       'The naive approach',
       'The simplest design: make the location coarse and send it. Bob’s phone sends “I am in cell (q, r)”, and Alice’s phone checks whether that is her cell too. It looks private — a cell is a big area — but it tells whoever reads it where Bob is to within one cell, every time, whether he is near Alice or across the map. And the server in the middle reads it too.',
-      'The private test sends only curve points that look random to everyone but Alice, and lets Alice decrypt one answer. Here Alice stays at ' + ptText(ALICE) + '; move Bob and compare what each design gives away.',
+      'The private test sends only curve points that look random to everyone but Alice, and lets Alice decrypt one equality result per grid — three in all. Here Alice stays at ' + ptText(ALICE) + '; move Bob and compare what each design gives away.',
     ),
     h('fieldset', { class: 'controls' }, h('legend', {}, 'Where Bob stands'), bob.wrap, h('p', { class: 'help' }, POSITION_HELP), h('div', { class: 'action-row' }, run)),
     out,
     threatModel({
       attacker: 'The server that relays the messages, and Alice — each reading what it receives.',
       access: 'Naive: Bob’s cell in the clear. Private test: ElGamal ciphertexts, and for Alice one decryption per grid.',
-      trusted: 'DDH on P-256 for the private test; nothing for the naive message.',
-      success: 'A reader narrows Bob down beyond the single answer “near” or “not near”.',
-      notShown: 'What happens when Alice asks many times (exhibit 05): the private test protects one answer, not a stream of them.',
+      trusted: 'DDH on P-256 and semi-honest phones for the private test; nothing for the naive message.',
+      success: 'A reader narrows Bob down beyond the three per-grid equality results.',
+      notShown: 'What happens when Alice asks many times (exhibit 05): the private test protects one execution, not a stream of them. Transport metadata, collusion with the server, and a lying phone are outside this table.',
     }),
   );
   render();

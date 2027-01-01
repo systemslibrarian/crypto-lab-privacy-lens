@@ -83,7 +83,7 @@ at the end of this brief.
 - Short name (H1):   Privacy Lens
 - Subtitle:          Private proximity testing · private equality test · location grids
 - One-liner:         Browser-based private proximity testing — two friends learning only whether they are near each other, with location mapped to grid cells, an ElGamal-based private equality test run per cell, and the leakage of a naive "send my coarse location" approach measured side by side
-- Concept to teach:  "Are we close?" can be answered without either side revealing where they are. Turn location into grid cells and run a private equality test: the only output is one bit — and the grid itself decides what "close" means and what that bit leaks.
+- Concept to teach:  "Are we close?" can be answered without either side revealing where they are. Turn location into grid cells and run a private equality test per grid: the output is one equality result per grid (three), whose OR is "near" — and the grid itself decides what "close" means and what those results leak. (Amended 2027-01-01: the first draft said "the only output is one bit".)
 - Primitives/spec:   H. Lipmaa, "Verifiable Homomorphic Oblivious Transfer and Private Equality Test", ASIACRYPT 2003 (library CL15863). A. Narayanan, N. Thiagarajan, M. Lakhani, M. Hamburg, D. Boneh, "Location Privacy via Private Proximity Testing", NDSS 2011 (in the intake folder) — §3 reduces proximity testing to equality testing on three hexagonal grids. Library context: EP2015-0917, EP2012-0378.
 - Accent (--accent): #e4d595   (assigned centrally for this batch of 25 to differ from every accent recorded in the crypto-lab corpus on 23 November 2026; confirm against the live catalog and neighbouring cards)
 - Favicon emoji:     📍
@@ -204,14 +204,26 @@ named source before it becomes a test.
 **C. Grid guarantee (grid offsets transcribed from the paper's Figure 1, with the reference):** with side s = 1 (δ = √3/2 ≈ 0.8660, γδ = 2): over 100,000 seeded point pairs, every pair at distance ≤ δ shares a cell in at least one of the three grids, and no pair at distance ≥ 2 shares a cell in any grid (deterministic property over the seeded sample, plus curated boundary pairs listed in the test). **C2. Two grids are not enough:** a constructed pair arbitrarily close across an intersection point of two grids shares no cell in either.
 **D. Mutations:** (1) s fixed to 1 (Alice learns g^{a−b}, which reveals a − b only because cell differences come from a small enumerable range — the test enumerates it); (2) Bob subtracts in the exponent the wrong way (equality never detected); (3) decrypt skips h^r cancellation; (4) result compared to plaintexts instead of decryption.
 **E. Fail-closed named tests:** each EDGE CASE; invariant 1.
+**F. (review L1, 2027-01-01)** Alice's output per question is three equality results; for a Bob sharing one or two grids' cells
+with Alice the full-output candidate set is a strict subset of the OR-only one; every OR-only view is labelled; no sentence on the
+page says "one bit"/"one answer" unless labelled OR-only.
+**G. (review L2)** The promise reads "no other plaintext location information under DDH, semi-honest phones, one execution"; six
+exclusions (transport metadata, prior knowledge, collusion, malicious behaviour, authenticated channels assumed, repeated queries /
+anonymity); the comprehension check's key, by hand: only "Bob's cell from the server" and "Alice's cell from Bob" are hidden.
+**H. (review L3)** With x = 5, a = 3, r = 7, s = 11: r = −a/x makes Alice's c2 the identity; t = −r·s makes Bob's c1 the identity;
+t = −s(a − b)/x − r·s makes his c2 the identity. Each is redrawn (draws = 2) with a correct verdict; four cancelling draws are refused.
+**I. (review L4)** scalarFrom is 48 bytes mod (n − 1): statistical distance below (n − 1)/2^384 < 2^−128 — "negligible bias".
 
 ---
 
 ## NEGATIVE CLAIM (§4.1d)
 
-Claim, scoped to the construction on the page: **"Each answer reveals one bit, by design, and nothing more in this model. Ask enough times from enough places and the bits add up to a location — the protocol protects a single query, not a stream of them."**
+Claim, scoped to the construction on the page: **"Each question reveals three equality results, one per grid, by design — and under DDH with both phones semi-honest, no other plaintext location information. Ask enough times from enough places and the answers add up to a location: the protocol protects a single execution, not a stream of them, and it gives no location anonymity."**
 
-Evidence fixture: Exhibit 5: every PET run correct (green), the attacker's estimate converges, `ONE BIT PER ANSWER — AND THE LOCATION FOUND`.
+Evidence fixture: Exhibit 5: every PET run correct (green), the attacker's estimate converges, `ONLY THE OR OF EACH ANSWER USED — AND THE LOCATION FOUND`.
+(Amended 2027-01-01, review L1/L2: the claim first said "one bit … and nothing more in this model"; the recipient's
+output is three per-grid results, and "nothing more" is scoped to plaintext location information under DDH with
+semi-honest phones. See docs/review-2027-01-01.md.)
 
 The three §4.1d assertions go in `e2e/claims.spec.ts`. Bite tests: delete the negative-claim text
 and assertion 3 must fail; break a check inside the fixture and assertion 2 must fail.

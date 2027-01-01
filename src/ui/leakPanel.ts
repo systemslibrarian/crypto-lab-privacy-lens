@@ -10,7 +10,7 @@ import { h, panelIntro, rawData, threatModel, verdict } from './dom';
 import { drawMap, mapLegend } from './map';
 
 export const NEGATIVE_CLAIM =
-  'Each answer reveals one bit, by design, and nothing more in this model. Ask enough times from enough places and the bits add up to a location — the protocol protects a single query, not a stream of them.';
+  'Each question reveals three equality results, one per grid, by design — and under DDH with both phones semi-honest, no other plaintext location information. Ask enough times from enough places and the answers add up to a location: the protocol protects a single execution, not a stream of them, and it gives no location anonymity.';
 
 export interface LeakRun {
   readonly bob: Pt;
@@ -41,7 +41,7 @@ export async function leakRun(onProgress?: (questions: number, left: number) => 
     { key: 'blinding-fresh', ok: tests.every((t) => BigInt(`0x${t.s}`) !== 0n) && new Set(tests.map((t) => t.s)).size === tests.length, enforced: true, text: 'Bob blinded every reply with a fresh, nonzero s' },
     { key: 'rerandomized', ok: tests.every((t) => t.reply.c1 !== t.query.c.c1 && t.reply.c2 !== t.query.c.c2), enforced: true, text: 'Every reply was a fresh encryption, not Alice’s ciphertext sent back' },
     { key: 'points-valid', ok: tests.every((t) => /^04[0-9a-f]{128}$/.test(t.reply.c1) && /^04[0-9a-f]{128}$/.test(t.reply.c2)), enforced: true, text: 'Every point on the wire parsed strictly as a P-256 point' },
-    { key: 'one-bit', ok: answers.every((a) => typeof a === 'boolean') && answers.length === attack.questions, enforced: true, text: 'Alice used one bit per question: NEAR or not near, nothing else' },
+    { key: 'or-only', ok: answers.every((a) => typeof a === 'boolean') && answers.length === attack.questions, enforced: true, text: 'The search used only the OR of each question’s three equality results — NEAR or not near — an OR-only view of what Alice receives' },
   ];
   const last = attack.remaining.length === 1 ? attack.remaining[0] : null;
   const found = last !== null && GRIDS.every((k) => sameCell(last.cells[k], cellOf(k, bob)));
@@ -99,12 +99,12 @@ export function renderLeakPanel(root: HTMLElement): void {
       ),
       checkList('lk-checks', r.rows, 'The checks of every private equality test'),
       all && r.found
-        ? verdict('alarm', 'ONE BIT PER ANSWER — AND THE LOCATION FOUND.')
+        ? verdict('alarm', 'ONLY THE OR OF EACH ANSWER USED — AND THE LOCATION FOUND.')
         : all ? verdict('fail', 'EVERY TEST WAS CORRECT, BUT ALICE DID NOT PIN BOB DOWN.') : verdict('fail', 'A CHECK FAILED.'),
       all && r.found ? h('div', { class: 'negative-claim', 'data-claim': 'negative' },
         h('p', { class: 'negative-claim-title' }, 'What private proximity testing does NOT guarantee'),
         h('p', {}, NEGATIVE_CLAIM),
-        h('p', {}, 'In this construction each answer in fact tells Alice which of the three grids matched; the search above used only “near or not”. The usual remedies are outside the cryptography: limit how often a friend may ask, and how far apart the places asked from may be.'),
+        h('p', { 'data-view': 'or-only' }, 'An OR-only search, not a leakage bound: each answer in fact gives Alice three equality results — which of the three grids matched — and the search above used only “near or not”. With the same questions, the full output narrows Bob down at least as fast. The usual remedies are outside the cryptography: limit how often a friend may ask, and how far apart the places asked from may be.'),
       ) : '',
       rawData('lk-raw', 'The search as data', { bob: r.bob, questions: r.attack.steps, remaining: r.attack.remaining.map((t) => ({ id: t.id, vertices: t.vertices, cells: t.cells })), estimate: r.attack.estimate, error: r.error, found: r.found, pets: r.runs.map((x) => ({ alice: x.alice, tests: x.tests.map((t) => ({ grid: t.grid, equal: t.equal, aliceCell: t.aliceCell, bobCell: t.bobCell })) })) }),
     );
@@ -141,9 +141,9 @@ export function renderLeakPanel(root: HTMLElement): void {
 
   root.replaceChildren(
     panelIntro(
-      'What the bit leaks',
+      'What the answers leak',
       'Everything so far protects one question. But Alice may ask again — every few minutes, as a location app does — and nothing stops her asking from somewhere she is not: her input is hers to choose. Each answer cuts the map into “could be here” and “could not”.',
-      'Here Bob stands still at a secret place, and Alice asks from wherever splits the remaining possibilities most evenly. Every answer is three real private equality tests; every one of them is checked.',
+      'Here Bob stands still at a secret place, and Alice asks from wherever splits the remaining possibilities most evenly. Every answer is three real private equality tests, every one of them checked; the search deliberately uses only their OR (NEAR or not), so what it shows is an OR-only view, not all that leaks.',
     ),
     h('div', { class: 'action-row' }, run, batch),
     status,
@@ -151,7 +151,7 @@ export function renderLeakPanel(root: HTMLElement): void {
     bout,
     threatModel({
       attacker: 'Alice, following the protocol exactly, but choosing the positions she asks from and asking as often as she likes.',
-      access: 'One NEAR / not-near answer per question, each from three private equality tests.',
+      access: 'Three equality results per question, one per grid; this search uses only their OR, NEAR / not near.',
       trusted: 'Everything the protocol relies on, all working as designed: DDH on P-256, honest blinding, strict parsing.',
       success: 'Alice pins Bob to one triangle of the grids (side 1, area ≈ 0.433) — the finest any set of answers can reach.',
       notShown: 'A remedy. The protocol cannot refuse a question it is given; rate limits and movement checks live outside it. Bob moving, and GPS error, are not modelled.',

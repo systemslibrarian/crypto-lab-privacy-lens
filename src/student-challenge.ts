@@ -146,7 +146,7 @@ function adaptQuickReference(panel: HTMLElement): void {
 const EXPLAIN: Readonly<Record<ExerciseId, { best: string; why: string; control: string }>> = {
   'three-grids': {
     best: 'Success 100%',
-    why: 'Every answer is one bit, but questions from well-chosen places split the possible positions. The three grids cut the map into triangles of side 1, and the answers can single out Bob’s triangle (at most 39 questions for any triangle of the patch). Its centre is within 1/√3, about 0.577, of every point in it — inside the 0.6 the game asks for.',
+    why: 'This game’s oracle is OR-only — each answer is one bit, NEAR or not, though the protocol gives Alice three per-grid results — but questions from well-chosen places split the possible positions. The three grids cut the map into triangles of side 1, and the answers can single out Bob’s triangle (at most 39 questions for any triangle of the patch). Its centre is within 1/√3, about 0.577, of every point in it — inside the 0.6 the game asks for.',
     control: 'Success about 1.74% (0.24π/(25√3)): one question says almost nothing, so the answer is a guess at the middle of the patch.',
   },
   'one-grid': {
@@ -171,9 +171,9 @@ function exercise(id: ExerciseId): StudentExercise<FindAnswer> {
     },
     card: withReading('challenge', {
       construction: ex.label,
-      game: 'Each question is real: Alice encrypts her cell of each grid under a fresh ElGamal key on P-256, Bob blinds the difference with his own cell, and Alice decrypts. The oracle tells you only NEAR (some grid said EQUAL) or not near.',
+      game: 'Each question is real: Alice encrypts her cell of each grid under a fresh ElGamal key on P-256, Bob blinds the difference with his own cell, and Alice decrypts. The oracle tells you only NEAR (some grid said EQUAL) or not near — an OR-only game: the protocol itself gives Alice all three per-grid results.',
       budget: `${BUDGET} questions per game; oracle.rules() is free.`,
-      predict: 'Before you run: with one bit per answer, can Alice find Bob to within 0.6? Does it matter whether there are three grids or one?',
+      predict: 'Before you run: with one bit per answer (this game’s OR-only oracle), can Alice find Bob to within 0.6? Does it matter whether there are three grids or one?',
     }),
     starter,
     python: { starter: PYTHON_STARTER, apiHint: pythonApiHint },
@@ -202,7 +202,7 @@ export function mountFindChallenge(panel: HTMLElement): void {
     exercises: findExercises,
     kind: 'Recover',
     level: 'Intermediate',
-    goal: 'Play Alice: write a Python program that finds a friend from nothing but "are we near?" answers — one bit each — and measure how close it gets.',
+    goal: 'Play Alice: write a Python program that finds a friend from nothing but "are we near?" answers — one bit each, in this OR-only game — and measure how close it gets.',
     heading: 'Challenge',
     kicker: 'STUDENT-WRITTEN PYTHON',
     intro: 'Private proximity testing tells Alice one thing per question: whether she and Bob are near. The cryptography keeps everything else hidden. But Alice may ask again, from wherever she likes. Your program decides where to ask from and, at the end, where Bob is.',

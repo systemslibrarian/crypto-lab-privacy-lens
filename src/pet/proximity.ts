@@ -3,7 +3,10 @@
  * §3): Alice's cell in grid k against Bob's cell in grid k, each encoded by
  * grid/hex.ts's canonical encoding. Alice learns, per grid, EQUAL or not —
  * the paper's functionality reveals those per-grid results — and "near"
- * is their OR. Bob learns nothing.
+ * is their OR. Alice's OUTPUT is the three per-grid results, not just the OR
+ * (review L1, 2027-01-01): a view that shows only NEAR / not near is an
+ * OR-only abstraction. Under DDH, with both parties semi-honest, Bob learns no
+ * plaintext information about Alice's cells (review L2).
  *
  * Every run here is real: a fresh ElGamal key pair for Alice, a real
  * ciphertext on P-256 per grid, a real blinded reply from Bob.

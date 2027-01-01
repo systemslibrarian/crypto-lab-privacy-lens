@@ -1,5 +1,6 @@
 /**
- * What the bit leaks: a friend who may ask "are we near?" as often as she
+ * What the answers leak (an OR-only search: it uses NEAR / not near, not the
+ * three per-grid results the protocol gives): a friend who may ask "are we near?" as often as she
  * likes, from positions she chooses, narrows a stationary friend down.
  *
  * Model. Alice (the asker) knows only that Bob is somewhere on the map. Her

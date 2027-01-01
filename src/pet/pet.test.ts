@@ -1,11 +1,12 @@
 import { createECDH } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import { decodePoint, encodePoint, gPow, isIdentity, N, POINT_REFUSED, PointError, scalarFrom, G, IDENTITY } from '../group/ec';
-import { ctAdd, ctPow, decrypt, encrypt, keygen, toWire } from '../elgamal/exp';
-import { aliceDecide, aliceQuery, bobFakeEqual, bobRespond, ndssProtocol1, S_ZERO_REFUSED } from './protocol';
+import { ctAdd, ctPow, decrypt, encrypt, fromWire, keygen, toWire } from '../elgamal/exp';
+import { aliceDecide, aliceQuery, bobFakeEqual, bobRespond, IDENTITY_REFUSED, IdentityComponentError, MAX_DRAWS, ndssProtocol1, S_ZERO_REFUSED } from './protocol';
+import { MAP_TRIANGLES } from '../attack/trilaterate';
 import { proximity } from './proximity';
 import { recoverUnblinded } from './unblinded';
-import { encodeCell, type GridIndex } from '../grid/hex';
+import { cellOf, encodeCell, sameCell, sharedGrids, type GridIndex } from '../grid/hex';
 import { seededBytes } from '../testing/seeded';
 import * as ref from '../testing/p256ref';
 
@@ -216,5 +217,96 @@ describe('The private equality test (Lipmaa 2003, Protocol 3; NDSS 2011, Protoco
       for (const t of run.tests) expect(t.equal).toBe(t.cellsEqual);
       expect(new Set(run.tests.map((t) => t.query.c.c1)).size).toBe(3);
     }
+  });
+});
+
+// ---------------------------------------------------------------------------------------------
+// Outside review of 2027-01-01 (docs/review-2027-01-01.md).
+// ---------------------------------------------------------------------------------------------
+
+/** A byte source that yields the 48-byte draws making scalarFrom(·, 1) return each k in turn (k − 1 big-endian), then seeded bytes. */
+const scalarsThen = (ks: bigint[], fallback = seededBytes(99)) => {
+  const queue = [...ks];
+  return (n: number): Uint8Array => {
+    const k = queue.shift();
+    if (k === undefined) return fallback(n);
+    expect(n).toBe(48);
+    return Uint8Array.from(Buffer.from((k - 1n).toString(16).padStart(96, '0'), 'hex'));
+  };
+};
+const inv = (a: bigint): bigint => { let [r0, r1, s0, s1] = [mod(a), N, 1n, 0n]; while (r1) { const q = r0 / r1; [r0, r1] = [r1, r0 - q * r1]; [s0, s1] = [s1, s0 - q * s1]; } return mod(s0); };
+
+describe('review L1 — Alice’s output is three equality results, not one bit', () => {
+  it('L1 reproduced: proximity hands Alice one decrypted verdict per grid; two NEAR answers with different per-grid results leave different, smaller candidate sets than the OR alone', () => {
+    const alice = { x: 2, y: 2 };
+    // Geometry only (not the protocol): a Bob sharing exactly one grid's cell with Alice, and one sharing two.
+    const pts = Array.from({ length: 400 }, (_, i) => ({ x: 0.5 + (i % 20) * 0.17, y: 0.5 + Math.floor(i / 20) * 0.17 }));
+    const one = pts.find((p) => sharedGrids([0, 1, 2], alice, p).filter(Boolean).length === 1)!;
+    const two = pts.find((p) => sharedGrids([0, 1, 2], alice, p).filter(Boolean).length === 2)!;
+    const vec = (b: { x: number; y: number }) => proximity(alice, b, [0, 1, 2], seededBytes(5)).tests.map((t) => t.equal);
+    const v1 = vec(one), v2 = vec(two);
+    expect([v1.length, v2.length]).toEqual([3, 3]);
+    expect([v1.some(Boolean), v2.some(Boolean)]).toEqual([true, true]); // both NEAR: the OR cannot tell them apart
+    expect(v1).not.toEqual(v2);
+    const candidates = (pred: (t: (typeof MAP_TRIANGLES)[number]) => boolean) => MAP_TRIANGLES.filter(pred).length;
+    const matchVec = (v: boolean[]) => (t: (typeof MAP_TRIANGLES)[number]) => [0, 1, 2].every((k) => sameCell(t.cells[k], cellOf(k as GridIndex, alice)) === v[k]);
+    const orOnly = candidates((t) => [0, 1, 2].some((k) => sameCell(t.cells[k], cellOf(k as GridIndex, alice))));
+    expect(candidates(matchVec(v1))).toBeLessThan(orOnly);
+    expect(candidates(matchVec(v2))).toBeLessThan(orOnly);
+  });
+});
+
+describe('review L3 — identity cancellation with valid nonzero scalars', () => {
+  const x = 5n, a = 3n, r = 7n, s = 11n;
+  const key = { x, h: gPow(x) };
+
+  it('L3 Alice: r = −a/x makes c2 = g^(a + x·r) the identity; she draws a fresh r and sends a strict, valid query', () => {
+    const rBad = mod(-a * inv(x));
+    expect(isIdentity(encrypt(key.h, a, rBad).c2)).toBe(true);
+    const q = aliceQuery(key, a, scalarsThen([rBad, r]));
+    expect([q.r, q.draws]).toEqual([r, 2]);
+    expect(() => fromWire(q.query.c)).not.toThrow();
+  });
+
+  it('L3 Bob, c1: t = −r·s makes c1^s·g^t the identity; he draws a fresh t and the verdict is still right', () => {
+    const { query } = aliceQuery(key, a, scalarsThen([r]));
+    for (const b of [a, a + 1n]) {
+      const tBad = mod(-r * s);
+      const { reply, trace } = bobRespond(query, b, scalarsThen([s, tBad, 13n]));
+      expect([trace.s, trace.t, trace.draws]).toEqual([s, 13n, 2]);
+      expect(aliceDecide(key, reply).equal).toBe(b === a);
+    }
+  });
+
+  it('L3 Bob, c2: t with s(a − b) + x(r·s + t) ≡ 0 makes c2 the identity; he draws a fresh t and Alice reads NOT EQUAL', () => {
+    const b = a + 2n;
+    const { query } = aliceQuery(key, a, scalarsThen([r]));
+    const tBad = mod(-(s * (a - b)) * inv(x) - r * s);
+    const { reply, trace } = bobRespond(query, b, scalarsThen([s, tBad, 17n]));
+    expect([trace.t, trace.draws]).toEqual([17n, 2]);
+    expect(aliceDecide(key, reply).equal).toBe(false);
+  });
+
+  it('L3 FAIL-CLOSED: when every draw cancels, Bob refuses with a defined error and sends nothing', () => {
+    const { query } = aliceQuery(key, a, scalarsThen([r]));
+    const tBad = mod(-r * s);
+    expect(() => bobRespond(query, a, scalarsThen([s, ...Array(MAX_DRAWS).fill(tBad)]))).toThrow(IdentityComponentError);
+    expect(() => bobRespond(query, a, scalarsThen([s, ...Array(MAX_DRAWS).fill(tBad)]))).toThrow(IDENTITY_REFUSED);
+    const rBad = mod(-a * inv(x));
+    expect(() => aliceQuery(key, a, scalarsThen(Array(MAX_DRAWS).fill(rBad)))).toThrow(IdentityComponentError);
+    // The wire format stays strict: the identity still has no encoding and is still refused on the way in.
+    expect(() => encodePoint(IDENTITY)).toThrow();
+    expect(() => decodePoint('00')).toThrow(PointError);
+  });
+});
+
+describe('review L4 — the scalar distribution', () => {
+  it('L4 scalarFrom is reduction, not rejection: its bias bound (n − 1)/2^384 is below 2^−128, and the boundary draws map as the formula says', () => {
+    expect((N - 1n) * 2n ** 128n < 2n ** 384n).toBe(true);
+    const bytes = (v: bigint) => Uint8Array.from(Buffer.from(v.toString(16).padStart(96, '0'), 'hex'));
+    expect(scalarFrom(bytes(0n), 1n)).toBe(1n);
+    expect(scalarFrom(bytes(N - 2n), 1n)).toBe(N - 1n);
+    expect(scalarFrom(bytes(N - 1n), 1n)).toBe(1n); // wraps: this is where the (negligible) bias comes from
+    expect(scalarFrom(bytes(2n ** 384n - 1n), 1n)).toBe(1n + ((2n ** 384n - 1n) % (N - 1n)));
   });
 });

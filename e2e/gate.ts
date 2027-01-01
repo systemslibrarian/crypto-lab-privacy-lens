@@ -665,11 +665,21 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   await page.locator('#qn-raw > summary').click();
   await page.locator('#panel-question details.threat > summary').click();
   await scanAt('Question: not near, data and threat model opened');
+  await page.locator('#qn-check > summary').click();
+  await page.locator('#qn-check-metadata-hidden').check();
+  await page.locator('#qn-check-run').click();
+  await expect(page.locator('#qn-check-marks')).toHaveCount(1);
+  await scanAt('Question: the threat-model check, marked');
 
   // ── The naive approach ──────────────────────────────────────────────────
   await openTab(page, /The naive approach/, '#panel-naive');
   await expect(page.locator('#nv-out .verdict[data-verdict="naive-exposed"]')).toHaveCount(1);
   await scanAt('Naive: the two messages compared');
+  await page.locator('#nv-bob-x').fill('2.6');
+  await page.locator('#nv-bob-y').fill('2');
+  await page.locator('#nv-run').click();
+  await expect(page.locator('#nv-out .verdict[data-verdict="pet-three-results"]')).toHaveCount(1);
+  await scanAt('Naive: near, three results and the OR-only row');
 
   // ── The private equality test ───────────────────────────────────────────
   await openTab(page, /The private equality test/, '#panel-pet');
@@ -705,8 +715,8 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   await expect(page.locator('#gr-mtable tbody tr')).toHaveCount(4);
   await scanAt('Grids: the square grid and a measurement');
 
-  // ── What the bit leaks ──────────────────────────────────────────────────
-  await openTab(page, /What the bit leaks/, '#panel-leak');
+  // ── What the answers leak ──────────────────────────────────────────────────
+  await openTab(page, /What the answers leak/, '#panel-leak');
   await scanAt('Leak: arrival');
   await page.locator('#lk-run').click();
   await expect(page.locator('#lk-out .verdict[data-verdict="all-checks-passed-location-found"]')).toHaveCount(1, { timeout: 60_000 });
@@ -728,7 +738,7 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   await scanAt('Challenge: oracle error named');
 
   // ── Hover, which persists after a click ─────────────────────────────────
-  await openTab(page, /What the bit leaks/, '#panel-leak');
+  await openTab(page, /What the answers leak/, '#panel-leak');
   await page.locator('#lk-run').hover();
   await scanAt('a primary button hovered');
   await page.getByRole('tab', { name: /Choosing the grid/ }).hover();

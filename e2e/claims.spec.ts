@@ -98,7 +98,7 @@ test.describe('displayed claims', () => {
     const area = (n: number): string => (n * Math.sqrt(3) / 4).toFixed(2);
     await expect(page.locator('[data-field="naive-alice"]')).toContainText(`6 triangles, area ${area(6)}`);
     await expect(page.locator('[data-field="pet-alice"]')).toContainText(`${d.mapTriangles - 13} triangles, area ${area(d.mapTriangles - 13)}`);
-    await expect(page.locator('[data-field="pet-server"]')).toContainText('nothing learned');
+    await expect(page.locator('[data-field="pet-server"]')).toContainText('no plaintext location information');
   });
 
   test('the private equality test: honest replies re-derived; s = 1 leaks Bob’s cell; a lying Bob reads EQUAL; s = 0 and a flipped digit are refused', async ({ page }) => {
@@ -213,7 +213,7 @@ test.describe('displayed claims', () => {
   test('the negative claim: every PET of the search is correct and enforced, and Bob is pinned to one triangle', async ({ page }) => {
     test.setTimeout(120_000);
     await boot(page, 'dark');
-    await openTab(page, /What the bit leaks/);
+    await openTab(page, /What the answers leak/);
     await page.locator('#lk-run').click();
     const out = page.locator('#lk-out');
     // 1. Reached.
@@ -242,7 +242,77 @@ test.describe('displayed claims', () => {
     // 3. The limitation is stated, visibly.
     const claim = out.locator('.negative-claim[data-claim="negative"]');
     await expect(claim).toBeVisible();
-    await expect(claim).toContainText('Each answer reveals one bit, by design, and nothing more in this model.');
-    await expect(claim).toContainText('the protocol protects a single query, not a stream of them');
+    await expect(claim).toContainText('Each question reveals three equality results, one per grid, by design');
+    await expect(claim).toContainText('the protocol protects a single execution, not a stream of them');
+    await expect(claim.locator('[data-view="or-only"]')).toContainText('An OR-only search, not a leakage bound');
+  });
+
+  // ---- Outside review of 2027-01-01 (docs/review-2027-01-01.md) ----
+
+  test('review L1: the naive comparison shows Alice’s three equality results, and labels the OR-only view', async ({ page }) => {
+    await boot(page, 'dark');
+    await openTab(page, /The naive approach/);
+    type Data = { alice: Pt; bob: Pt; near: boolean; results: boolean[]; petCandidates: number[]; orOnlyCandidates: number[] };
+    await page.locator('#nv-bob-x').fill('2.6');
+    await page.locator('#nv-bob-y').fill('2');
+    await page.locator('#nv-run').click();
+    await expect.poll(async () => (await raw<Data>(page, 'nv-raw')).bob.x).toBe(2.6);
+    const d = await raw<Data>(page, 'nv-raw');
+    // The three results, re-derived by brute-force cells.
+    const expected = [0, 1, 2].map((k) => JSON.stringify(nearestCell(k, d.alice)) === JSON.stringify(nearestCell(k, d.bob)));
+    expect(d.results).toEqual(expected);
+    expect(expected.filter(Boolean).length).toBeGreaterThanOrEqual(1);
+    expect(expected.filter(Boolean).length).toBeLessThanOrEqual(2);
+    // The full output narrows Bob strictly further than its OR: every full-output candidate is an OR-only candidate.
+    expect(d.petCandidates.every((id) => d.orOnlyCandidates.includes(id))).toBe(true);
+    expect(d.petCandidates.length).toBeLessThan(d.orOnlyCandidates.length);
+    const v = page.locator('#nv-out .verdict[data-verdict="pet-three-results"]');
+    await expect(v).toContainText('Alice’s output is three equality results');
+    await expect(page.locator('#nv-table tr[data-view="or-only"] th')).toContainText('OR-only teaching view');
+  });
+
+  test('review L1 regression: no explanatory sentence on the page says one bit or one answer unless it is labelled OR-only; none says nothing was learned', async ({ page }) => {
+    test.setTimeout(150_000);
+    await boot(page, 'dark');
+    const sweep = async (where: string): Promise<void> => {
+      const blocks = await page.locator('main :is(p, li, td, th, dd, dt, summary, legend, caption, .verdict)').evaluateAll((els) => els
+        .filter((e) => (e as HTMLElement).offsetParent !== null || e.closest('details'))
+        .map((e) => ({ text: (e.textContent ?? '').replace(/\s+/g, ' '), orOnly: e.closest('[data-view="or-only"]') !== null })));
+      for (const b of blocks) {
+        for (const sentence of b.text.split(/(?<=[.!?])\s+/)) {
+          if (/\bone[ -](bit|answer)\b/i.test(sentence)) expect(b.orOnly || /OR-only/.test(sentence), `${where}: ${sentence}`).toBe(true);
+          expect(/\b(learned|learns) nothing\b|nothing learned/i.test(sentence), `${where}: ${sentence}`).toBe(false);
+        }
+      }
+    };
+    await expect(page.locator('#qn-out .verdict')).toBeVisible();
+    await sweep('The question');
+    for (const tab of [/The naive approach/, /The private equality test/, /Choosing the grid/]) {
+      await openTab(page, tab);
+      await sweep(String(tab));
+    }
+    await openTab(page, /What the answers leak/);
+    await page.locator('#lk-run').click();
+    await expect(page.locator('#lk-out .verdict')).toBeVisible({ timeout: 90_000 });
+    await sweep('What the answers leak');
+    await expect(page.locator('#qn-out .verdict')).toContainText('three equality results');
+  });
+
+  test('review L2: the privacy promise is scoped, its exclusions listed, and the comprehension check marks answers against them', async ({ page }) => {
+    await boot(page, 'dark');
+    await expect(page.locator('#qn-out .verdict')).toBeVisible();
+    await expect(page.locator('#qn-model')).toContainText('Under DDH on P-256, with both phones semi-honest');
+    const ex = await page.locator('#qn-exclusions li').allTextContents();
+    expect(ex.map((t) => t.split(' — ')[0])).toEqual(['Transport metadata', 'Prior knowledge', 'Collusion', 'Malicious behaviour', 'Authenticated channels', 'Repeated queries and anonymity']);
+    await page.locator('#qn-check > summary').click();
+    // The key, by hand from the scope: only the two single-execution plaintext items are hidden.
+    const key: Record<string, boolean> = { 'cells-from-server': true, 'alice-cell-from-bob': true, 'which-grids': false, metadata: false, repeated: false, 'lying-bob': false };
+    for (const [id, hidden] of Object.entries(key)) await page.locator(`#qn-check-${id}-${hidden ? 'hidden' : 'not-hidden'}`).check();
+    await page.locator('#qn-check-run').click();
+    await expect(page.locator('[data-field="check-score"]')).toHaveText('6 of 6 right.');
+    await page.locator('#qn-check-metadata-hidden').check();
+    await page.locator('#qn-check-run').click();
+    await expect(page.locator('[data-field="check-score"]')).toHaveText('5 of 6 right.');
+    await expect(page.locator('#qn-check-marks [data-check="metadata"]')).toHaveAttribute('data-ok', 'false');
   });
 });

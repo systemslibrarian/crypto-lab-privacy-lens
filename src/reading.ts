@@ -75,14 +75,14 @@ export const EXHIBIT_NOTES = {
   ],
   'panel-grids': [
     { paper: NDSS, why: 'Section 3: three hexagonal grids offset from one another; friends within δ, half a cell’s height, always share a cell in some grid, and friends at least γδ apart, γ = 4/√3, learn nothing beyond “not within δ”. It also explains why two grids are not enough.' },
-    { paper: PATSAKIS, why: 'Keeps the idea that proximity is one bit of information and replaces the discrete-log equality test with a faster one based on the NTRU lattice cryptosystem.' },
+    { paper: PATSAKIS, why: 'Keeps proximity as a yes-or-no question and replaces the discrete-log equality test with a faster one based on the NTRU lattice cryptosystem.' },
   ],
   'panel-leak': [
     { paper: POLAKIS, why: 'Attacks deployed location-proximity services: answers to “is this user near?” asked from attacker-chosen places pinpoint users, with proved bounds on how many queries it takes — the danger this exhibit measures against a private test.' },
     { paper: NDSS, why: 'Defines its functionality on cells precisely because a “within distance δ” answer lets a friend triangulate by moving, and notes that crossing a grid boundary while moving can still be observed.' },
   ],
   challenge: [
-    { paper: POLAKIS, why: 'The attack the Challenge asks for: choose where to ask from so that each one-bit answer cuts the possible positions, and count the questions it takes.' },
+    { paper: POLAKIS, why: 'The attack the Challenge asks for: choose where to ask from so that each yes-or-no answer cuts the possible positions, and count the questions it takes.' },
     { paper: NDSS, why: 'The three grids the Challenge answers with, and the triangles their edges cut the plane into — the finest region any set of answers can reach.' },
   ],
 } as const;
@@ -93,7 +93,7 @@ export const EXHIBIT_LABELS: Readonly<Record<keyof typeof EXHIBIT_NOTES, string>
   'panel-naive': 'The naive approach',
   'panel-pet': 'The private equality test',
   'panel-grids': 'Choosing the grid',
-  'panel-leak': 'What the bit leaks',
+  'panel-leak': 'What the answers leak',
   challenge: 'Challenge',
 };
 

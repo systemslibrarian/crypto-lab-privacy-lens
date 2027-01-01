@@ -11,3 +11,7 @@ Claims checked against the sources read (Narayanan et al., NDSS 2011, §3 and §
 7. **LNCS volume numbers** were left out of three citations because Crossref and OpenAlex do not record them for these chapters; identifiers are not guessed.
 
 No proposed change to cryptographic logic, pinned vectors or expected verdicts is outstanding.
+
+**2027-01-01.** Finding 2 was revisited by an outside review (L1): keeping "one bit" in the negative claim and the
+verdicts, with the three-result output stated only beside it, was not enough. The claim, the verdicts and every
+restatement now name the three-result output, and the OR-only views are labelled. See docs/review-2027-01-01.md.
